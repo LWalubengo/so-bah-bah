@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So Bah Bah · Zero-proof parties in Nairobi</title>
+<meta name="description" content="So Bah Bah is a Nairobi community for people who don't drink, or aren't drinking today, and still love a good time. Crafted zero-proof drinks, pairings, music and new people.">
+<meta property="og:title" content="So Bah Bah · Zero-proof parties in Nairobi">
+<meta property="og:description" content="Pairing is an art. Alcohol was never the artist. Join the So Bah Bah table.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/reel-poster.jpg">
+<meta name="theme-color" content="#4A1942">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#4A1942; --plum-deep:#33102D; --cream:#FBF3E8; --ink:#2A0F26;
+    --blush:#F2C4CA; --citrus:#F5D35A; --mango:#F09A44; --red:#8C1D2E; --gold:#D8A445;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"DM Sans",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--cream)}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-style:normal;line-height:1.1;margin:0 0 .5em}
+  h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.01em}
+  h2{font-size:clamp(2rem,4.5vw,3rem)}
+  h3{font-size:1.35rem}
+  p{margin:0 0 1em}
+  a{color:inherit}
+  img,video{max-width:100%;display:block}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 1rem}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--cream);color:var(--plum);padding:8px 14px;border-radius:8px;z-index:10}
+  .skip:focus{left:8px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.75em 1.5em;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;transition:transform .15s ease, background .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid var(--citrus);outline-offset:3px}
+  .btn-gold{background:var(--gold);color:var(--plum-deep)}
+  .btn-gold:hover{background:var(--citrus)}
+  .btn-line{border-color:var(--cream);color:var(--cream)}
+  .btn-line:hover{background:rgba(251,243,232,.12)}
+  .btn-plum{background:var(--plum);color:var(--cream)}
+  .btn-plum:hover{background:var(--plum-deep)}
+  .btn-outline-plum{border-color:var(--plum);color:var(--plum)}
+  .btn-outline-plum:hover{background:rgba(74,25,66,.08)}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:5;background:rgba(74,25,66,.96);backdrop-filter:blur(6px);color:var(--cream)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Fraunces",serif;font-size:1.35rem}
+  .brand img{width:38px;height:38px}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.95rem}
+  .nav ul a{text-decoration:none;opacity:.9}
+  .nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+  .nav .btn{min-height:42px;padding:.5em 1.1em;font-size:.9rem}
+  @media (max-width:820px){.nav ul{display:none}}
+
+  /* Hero */
+  .hero{background:var(--plum);color:var(--cream);position:relative;overflow:hidden;padding:88px 0 110px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:1}
+  .hero .eyebrow{color:var(--blush)}
+  .hero p.lead{font-size:1.25rem;max-width:34ch;opacity:.95}
+  .hero .tagline{font-family:"Fraunces",serif;font-size:1.3rem;color:var(--citrus);margin:1.4rem 0 2rem}
+  .ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .reel{justify-self:center;width:min(320px,100%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:6px solid rgba(251,243,232,.12);background:var(--plum-deep)}
+  .reel video{width:100%;height:100%;object-fit:cover}
+  .bubbles{position:absolute;inset:0;pointer-events:none}
+  .bubbles span{position:absolute;bottom:-40px;border-radius:50%;opacity:.55;animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-120vh)}}
+  @media (prefers-reduced-motion:reduce){.bubbles span{animation:none;display:none}.btn:hover{transform:none}}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding:64px 0 80px}}
+
+  /* Pour stripe */
+  .pours{display:flex;height:12px}
+  .pours i{flex:1}
+
+  section{padding:96px 0}
+  @media (max-width:640px){section{padding:72px 0}}
+
+  /* Event */
+  .event{background:var(--cream)}
+  .event .eyebrow{color:var(--red)}
+  .event-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  @media (max-width:860px){.event-grid{grid-template-columns:1fr}}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+  .fact{background:#fff;border-radius:16px;padding:16px 18px}
+  .fact b{display:block;font-family:"Fraunces",serif;font-size:1.25rem;color:var(--plum)}
+  .fact span{font-size:.85rem;color:#5a4356}
+  @media (max-width:520px){.facts{grid-template-columns:1fr}}
+  .ticket{background:var(--plum);color:var(--cream);border-radius:24px;padding:36px;position:relative}
+  .ticket h3{color:var(--citrus)}
+  .ticket ul{list-style:none;padding:0;margin:0 0 28px}
+  .ticket li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed rgba(251,243,232,.25)}
+  .ticket li:last-child{border-bottom:0}
+  .dot{flex:0 0 14px;height:14px;border-radius:50%;margin-top:.4em}
+  .ticket .price{font-family:"Fraunces",serif;font-size:2.2rem;margin:0}
+  .ticket .small{font-size:.9rem;opacity:.85}
+  .ticket .btn{width:100%;margin-top:18px}
+
+  /* Promise */
+  .promise{background:#F5E6EC}
+  .promise .eyebrow{color:var(--red)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;margin-top:40px}
+  .card{background:var(--cream);border-radius:20px;padding:28px;border-top:8px solid var(--c)}
+  .card h3{color:var(--plum)}
+  .card p{margin:0;font-size:1rem}
+
+  /* About */
+  .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+  @media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
+  .about .eyebrow{color:var(--red)}
+  .pull{font-family:"Fraunces",serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--plum);line-height:1.25;margin:0}
+  .sign{margin-top:1.5em;font-weight:700;color:var(--plum)}
+  .sign span{display:block;font-weight:400;color:#5a4356;font-size:.95rem}
+
+  /* Join */
+  .join{background:var(--plum);color:var(--cream);text-align:center}
+  .join .eyebrow{color:var(--blush)}
+  .join p{max-width:52ch;margin-left:auto;margin-right:auto;font-size:1.15rem}
+  .join .ctas{justify-content:center;margin-top:28px}
+
+  /* Partner */
+  .partner .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media (max-width:860px){.partner .wrap{grid-template-columns:1fr}}
+  .partner .eyebrow{color:var(--red)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+  .chips li{background:#fff;border-radius:999px;padding:.45em 1em;font-size:.95rem;font-weight:500;border:1px solid rgba(74,25,66,.15)}
+
+  footer{background:var(--plum-deep);color:var(--cream);padding:48px 0;font-size:.95rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+  footer a{color:var(--blush)}
+  footer .tag{font-family:"Fraunces",serif;font-size:1.1rem;color:var(--citrus);margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="38" height="38">So Bah Bah</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#debut">The Debut</a></li>
+        <li><a href="#promise">What to expect</a></li>
+        <li><a href="#about">Our story</a></li>
+        <li><a href="#partner">Partner with us</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-gold" href="https://mookh.com/thesobahbahdebut" target="_blank" rel="noopener">Get tickets</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="bubbles" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Zero-proof · Nairobi</p>
+        <h1>The party we were missing.</h1>
+        <p class="lead">So Bah Bah is for people who don't drink, or aren't drinking today, and still love a good time. Crafted drinks, great food, good music and new people, by day or by night.</p>
+        <p class="tagline">Pairing is an art. Alcohol was never the artist.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="https://mookh.com/thesobahbahdebut" target="_blank" rel="noopener">Book the Debut · 12 Dec</a>
+          <a class="btn btn-line" href="https://forms.gle/JYGpiXreHhdfn1NB6" target="_blank" rel="noopener">Join the table</a>
+        </div>
+      </div>
+      <div class="reel">
+        <video src="assets/so-bah-bah-reel.mp4" poster="assets/reel-poster.jpg" autoplay muted loop playsinline aria-label="So Bah Bah Debut teaser: Sip. Pair. Mingle. Zero alcohol."></video>
+      </div>
+    </div>
+  </section>
+
+  <div class="pours" aria-hidden="true"><i style="background:var(--blush)"></i><i style="background:var(--citrus)"></i><i style="background:var(--mango)"></i><i style="background:var(--red)"></i><i style="background:var(--gold)"></i></div>
+
+  <section class="event" id="debut">
+    <div class="wrap event-grid">
+      <div>
+        <p class="eyebrow">Our first sober adventure</p>
+        <h2>The So Bah Bah Debut</h2>
+        <p>A guided de-alcoholised wine tasting at Coup d'État. Every wine is tasted with a guide and paired with its own bite, with a DJ playing from start to finish and a table full of people you haven't met yet.</p>
+        <p>If you're cutting back or simply curious, you're in exactly the right place. This is all about drinks with real taste and thought behind them, not just juice.</p>
+        <div class="facts">
+          <div class="fact"><b>Sat 12 Dec</b><span>Jamhuri Day</span></div>
+          <div class="fact"><b>11 am – 3 pm</b><span>A daytime party</span></div>
+          <div class="fact"><b>Coup d'État</b><span>Nairobi</span></div>
+        </div>
+        <p><strong>Nothing over 0.5% ABV.</strong> The strength is on every tasting card, and there's a 0.0% option at every pour.</p>
+      </div>
+
+      <aside class="ticket" aria-labelledby="ticket-h">
+        <h3 id="ticket-h">Your ticket includes</h3>
+        <ul>
+          <li><span class="dot" style="background:var(--blush)"></span><span>A signature sip, a zero-proof cocktail on arrival</span></li>
+          <li><span class="dot" style="background:var(--citrus)"></span><span>5 de-alcoholised wines, tasted and paired with a guide</span></li>
+          <li><span class="dot" style="background:var(--mango)"></span><span>Canapés from across Africa, with Coup d'État</span></li>
+          <li><span class="dot" style="background:var(--red);box-shadow:0 0 0 1px var(--cream)"></span><span>A party DJ, from start to finish</span></li>
+          <li><span class="dot" style="background:var(--gold)"></span><span>Conversation cards, and a table full of new people</span></li>
+        </ul>
+        <p class="price">KES 4,000</p>
+        <p class="small">All-inclusive · only 24 places</p>
+        <a class="btn btn-gold" href="https://mookh.com/thesobahbahdebut" target="_blank" rel="noopener">Book on Mookh</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="promise" id="promise">
+    <div class="wrap">
+      <p class="eyebrow">What to expect</p>
+      <h2>Fun, interesting and a little adventurous.</h2>
+      <p style="max-width:60ch">Not a wellness retreat, and not the same sweet mocktails. So Bah Bah is a proper party, with drinks that have real thought behind them.</p>
+      <div class="cards">
+        <article class="card" style="--c:var(--blush)"><h3>Drinks worth talking about</h3><p>De-alcoholised wines, zero-proof cocktails and pairings chosen with care, with a 0.0% option every time.</p></article>
+        <article class="card" style="--c:var(--citrus)"><h3>Food that matches</h3><p>Every pour comes with its own bite, made by the kitchens we partner with.</p></article>
+        <article class="card" style="--c:var(--mango)"><h3>Music and dancing</h3><p>A DJ and room to move. Daytime or night-time, it's a party.</p></article>
+        <article class="card" style="--c:var(--red)"><h3>New people</h3><p>Conversation cards on every table, so you leave knowing more people than you came with.</p></article>
+        <article class="card" style="--c:var(--gold)"><h3>No pressure</h3><p>Sober, sober-curious, or just not drinking today: you're welcome at the table.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <p class="pull">“Lovely, but it isn't a party.”</p>
+      </div>
+      <div>
+        <p>I stopped drinking almost two years ago, for personal reasons. I still love to party, eat out and meet new people, but I found myself turning down more and more night invites. When I went looking for something else, the sober events I found were either health-focused or served the same sweet mocktails, with little variety or thought behind the drinks.</p>
+        <p>I wasn't the only one. Many of my friends had stopped drinking too, and we'd end up chilling at home. Lovely, but it isn't a party.</p>
+        <p>So I started So Bah Bah: a place to dance, try new drinks, eat well and meet new people, by day or by night, with no pressure to drink. Fun, interesting and a little adventurous.</p>
+        <p class="sign">Laura Walubengo<span>Founder, So Bah Bah</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="wrap">
+      <p class="eyebrow">The So Bah Bah community</p>
+      <h2>Pull up a chair.</h2>
+      <p>Join the So Bah Bah table to hear first about new experiences, early-bird tickets and secret pours. It's free.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="https://forms.gle/JYGpiXreHhdfn1NB6" target="_blank" rel="noopener">Join the table</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner" id="partner">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Partner with us</p>
+        <h2>Let's build the table together.</h2>
+        <p>We work with venues, drinks brands and kitchens who want to reach a growing community of people who love crafted, alcohol-free experiences.</p>
+      </div>
+      <div>
+        <ul class="chips" aria-label="Who we partner with">
+          <li>Venues</li><li>Drinks brands</li><li>Chefs</li><li>Creators</li><li>DJs</li><li>Anyone with an idea</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-plum" href="mailto:sobahbah254@gmail.com?subject=Partnering%20with%20So%20Bah%20Bah">Email us</a>
+          <a class="btn btn-outline-plum" href="https://forms.gle/JYGpiXreHhdfn1NB6" target="_blank" rel="noopener">Tell us on the form</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="tag">Pairing is an art. Alcohol was never the artist.</p>
+      <p style="margin:.4em 0 0">So Bah Bah · Zero-proof · Nairobi</p>
+    </div>
+    <p style="margin:0"><a href="mailto:sobahbah254@gmail.com">sobahbah254@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  // Rising bubbles in the five pour colours (skipped when reduced motion is on)
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.querySelector('.bubbles');
+    var colours = ['#F2C4CA','#F5D35A','#F09A44','#8C1D2E','#D8A445'];
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement('span');
+      var size = 6 + Math.random() * 16;
+      s.style.width = s.style.height = size + 'px';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.background = colours[i % 5];
+      s.style.animationDuration = (12 + Math.random() * 14) + 's';
+      s.style.animationDelay = (-Math.random() * 20) + 's';
+      box.appendChild(s);
+    }
+  })();
+</script>
+</body>
+</html>
