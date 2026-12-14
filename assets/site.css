@@ -241,3 +241,6 @@ footer .tag{font-family:"Fraunces",serif;font-size:1.1rem;color:var(--citrus);ma
 
 /* Footer links */
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0}
+
+/* Menu sits on the right, so Shop is next to the Join button */
+header.nav nav{margin-left:auto;margin-right:12px}
