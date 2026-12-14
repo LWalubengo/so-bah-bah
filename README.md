@@ -8,7 +8,7 @@ A static site: `index.html` (landing page), `events.html` (events) and `shop.htm
 
 - Landing page copy lives in `index.html`.
 - Events live in `events.html`. To add an upcoming event, copy the commented-out template in the "Upcoming events" section. When an event has happened, move it to "Past events" and point its button to Instagram.
-- Shop items live in `shop.html`. Orders come in by email (each "Order by email" button opens a pre-filled email) or Instagram DM. Replace "Price on request" with a price when you have one.
+- Shop items live in `shop.html`. Orders come in by Instagram DM (every "DM us on Instagram" button goes to @so_bah_bah). Replace "Price on request" with a price when you have one.
 - Community sign-up form: https://forms.gle/JYGpiXreHhdfn1NB6
 
 ## Link previews
