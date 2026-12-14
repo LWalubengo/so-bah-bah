@@ -2,7 +2,7 @@
 
 Website for So Bah Bah, zero-proof parties and a community in Nairobi.
 
-A static site: `index.html` (landing page), `events.html` (events) and `shop.html` (shop), sharing styles in `assets/site.css`, with images and the teaser reel in `assets/`.
+A static site: `index.html` (landing page), `events.html` (events) and `shop.html` (shop), sharing styles in `assets/site.css`, with images in `assets/`.
 
 ## Editing
 
