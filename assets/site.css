@@ -238,3 +238,9 @@ footer .tag{font-family:"Fraunces",serif;font-size:1.1rem;color:var(--citrus);ma
 /* Keep the header on one line on small phones */
 .brand,.nav .btn{white-space:nowrap}
 @media (max-width:480px){.brand{font-size:1.15rem}.brand img{width:32px;height:32px}.nav .btn{font-size:.8rem;padding:.45em .9em;min-height:38px}.nav .wrap{padding:0 16px}}
+
+/* Footer links */
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0}
+
+/* Menu sits on the right, so Shop is next to the Join button */
+header.nav nav{margin-left:auto;margin-right:12px}
