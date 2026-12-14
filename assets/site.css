@@ -194,3 +194,31 @@ footer .tag{font-family:"Fraunces",serif;font-size:1.1rem;color:var(--citrus);ma
 .upcoming{background:var(--cream)}
 .upcoming .eyebrow,.past .eyebrow{color:var(--red)}
 .past{background:#F5E6EC}
+
+/* Shop page */
+.shop-intro{background:var(--cream)}
+.shop-intro .eyebrow,.products .eyebrow{color:var(--red)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:32px;list-style:none;padding:0;counter-reset:how}
+.how li{counter-increment:how;background:#fff;border-radius:20px;padding:26px 26px 26px 76px;position:relative;font-size:1rem}
+.how li::before{content:counter(how);position:absolute;left:22px;top:22px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces",serif;color:var(--plum-deep);background:var(--c)}
+.how b{display:block;font-family:"Fraunces",serif;font-weight:600;font-size:1.15rem;color:var(--plum);margin-bottom:.2em}
+.products{background:#F5E6EC}
+.products.alt{background:var(--cream)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:36px}
+.product{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.product .swatch{height:120px;background:var(--c);display:flex;align-items:flex-end;padding:16px 22px}
+.product .swatch span{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.85);color:var(--plum-deep);border-radius:999px;padding:.3em .8em}
+.product .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product h3{color:var(--plum);margin:0}
+.product p{font-size:1rem;margin:0}
+.product .pair{font-size:.95rem;color:#5a4356}
+.product .price{font-family:"Fraunces",serif;font-size:1.25rem;color:var(--plum);margin-top:auto;padding-top:10px}
+.product .btn{align-self:flex-start;margin-top:6px}
+.feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+@media (max-width:860px){.feature{grid-template-columns:1fr}}
+.feature .price{font-family:"Fraunces",serif;font-size:1.6rem;color:var(--plum);margin:.2em 0 1em}
+.note{font-size:.9rem;color:#5a4356;margin-top:14px}
+
+/* Keep the header on one line on small phones */
+.brand,.nav .btn{white-space:nowrap}
+@media (max-width:480px){.brand{font-size:1.15rem}.brand img{width:32px;height:32px}.nav .btn{font-size:.8rem;padding:.45em .9em;min-height:38px}.nav .wrap{padding:0 16px}}
