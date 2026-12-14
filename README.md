@@ -11,6 +11,10 @@ A static site: `index.html` (landing page), `events.html` (events) and `shop.htm
 - Shop items live in `shop.html`. Orders come in by email (each "Order by email" button opens a pre-filled email) or Instagram DM. Replace "Price on request" with a price when you have one.
 - Community sign-up form: https://forms.gle/JYGpiXreHhdfn1NB6
 
+## Link previews
+
+`assets/share-card.jpg` is the image shown when the site is shared as a link (WhatsApp, Instagram, Facebook).
+
 ## Publishing
 
 Served with GitHub Pages from the `main` branch (root folder).

@@ -49,8 +49,24 @@ header.nav{position:sticky;top:0;z-index:5;background:rgba(74,25,66,.96);backdro
 .hero p.lead{font-size:1.25rem;max-width:34ch;opacity:.95}
 .hero .tagline{font-family:"Fraunces",serif;font-size:1.3rem;color:var(--citrus);margin:1.4rem 0 2rem}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
-.reel{justify-self:center;width:min(320px,100%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:6px solid rgba(251,243,232,.12);background:var(--plum-deep)}
-.reel video{width:100%;height:100%;object-fit:cover}
+.reel{justify-self:center;width:min(360px,100%);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:6px solid rgba(251,243,232,.12);background:#4F1C47;display:flex;flex-direction:column}
+.reel-top{display:flex;justify-content:space-between;align-items:baseline;padding:24px 24px 0}
+.reel-top b{font-family:"Fraunces",serif;font-weight:600;font-size:1.2rem}
+.reel-top span{font-size:.72rem;opacity:.85}
+.reel-head{position:relative;padding:22px 24px 0}
+.reel-head .kicker{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .5rem;opacity:.9}
+.reel-head .big{font-family:"Fraunces",serif;font-weight:600;font-size:2.05rem;line-height:1.02;margin:0;position:relative;z-index:1}
+.reel-head svg{position:absolute;right:14px;top:6px;width:118px;height:auto}
+.reel-list{list-style:none;margin:20px 24px 0;padding:0;font-size:.86rem}
+.reel-list li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(251,243,232,.14)}
+.reel-list li:last-child{border-bottom:0}
+.reel-list i{flex:0 0 7px;height:7px;border-radius:50%;background:var(--c);transform:translateY(-1px)}
+.reel-list b{font-family:"Fraunces",serif;font-weight:600}
+.reel-foot{margin-top:22px;background:var(--cream);color:var(--plum);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem}
+.reel-foot b{font-family:"Fraunces",serif;font-weight:600;font-size:1.05rem;display:block}
+.reel-foot a{font-weight:700;white-space:nowrap}
+.reel .pours{height:8px}
+@media (max-width:360px){.reel-head svg{width:72px;top:-6px;right:8px}.reel-head .big{font-size:1.7rem}}
 .bubbles{position:absolute;inset:0;pointer-events:none}
 .bubbles span{position:absolute;bottom:-40px;border-radius:50%;opacity:.55;animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-120vh)}}
